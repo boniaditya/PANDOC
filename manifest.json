@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Pandoc",
+  "version": "32.0",
+  "description": "Universal Document Convertor. Convert documents offline.",
+  "icons": {
+    "16": "extension/assets/pandoc-16.png",
+    "32": "extension/assets/pandoc-32.png",
+    "48": "extension/assets/pandoc-48.png",
+    "128": "extension/assets/pandoc-128.png"
+  },
+  "action": {
+    "default_title": "Open Pandoc",
+    "default_icon": {
+      "16": "extension/assets/pandoc-16.png",
+      "24": "extension/assets/pandoc-24.png",
+      "32": "extension/assets/pandoc-32.png",
+      "48": "extension/assets/pandoc-48.png",
+      "64": "extension/assets/pandoc-64.png"
+    }
+  },
+  "background": { "service_worker": "extension/background.js" },
+  "options_page": "extension/settings.html",
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; connect-src 'self';"
+  }
+}

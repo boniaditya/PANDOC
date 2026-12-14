@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pandoc</title>
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/pandoc-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/pandoc-32.png">
+  <link rel="stylesheet" href="converter.css">
+  <script type="module" src="converter.js"></script>
+</head>
+<body>
+  <nav class="sidebar" aria-label="Pandoc"></nav>
+  <main>
+    <section id="convert-page" aria-labelledby="convert-title">
+      <header>
+        <h1 id="convert-title" tabindex="-1">Convert</h1>
+        <div class="format-strip" role="group" aria-label="Format shortcuts">
+          <button id="formats-left" class="format-scroll" type="button" aria-label="Scroll formats left" aria-controls="format-track" aria-disabled="true">‹</button>
+          <ul id="format-track" class="format-track"></ul>
+          <button id="formats-right" class="format-scroll" type="button" aria-label="Scroll formats right" aria-controls="format-track" aria-disabled="true">›</button>
+        </div>
+      </header>
+      <form class="surface">
+        <div class="formats">
+          <div class="format-picker">
+            <label for="from-search">From</label>
+            <select id="from" hidden></select>
+            <input id="from-search" type="text" autocomplete="off" spellcheck="false">
+            <div id="from-options" class="format-options" role="listbox" aria-label="Input formats" hidden></div>
+          </div>
+          <button id="swap-formats" class="swap-formats" type="button" aria-label="Swap input and output formats" title="Swap formats">
+            <span aria-hidden="true">⇄</span>
+          </button>
+          <div class="format-picker">
+            <label for="to-search">To</label>
+            <select id="to" hidden></select>
+            <input id="to-search" type="text" autocomplete="off" spellcheck="false">
+            <div id="to-options" class="format-options" role="listbox" aria-label="Output formats" hidden></div>
+          </div>
+          <p id="swap-hint" class="swap-hint" hidden></p>
+        </div>
+        <label id="file-label">Choose or drop a file<input id="file" type="file"></label>
+        <label id="paste-label">Or paste text<textarea id="source" rows="8" placeholder="Paste text in the selected input format"></textarea></label>
+        <label id="lua-reader-label" hidden>Lua reader<input id="lua-reader" type="file" accept=".lua"></label>
+        <label id="lua-writer-label" hidden>Lua writer<input id="lua-writer" type="file" accept=".lua"></label>
+        <div class="actions">
+          <button id="convert" type="submit">Convert</button>
+          <a id="download" hidden>Download</a>
+        </div>
+        <p id="status" role="status"></p>
+      </form>
+    </section>
+    <section id="history" aria-labelledby="history-title" hidden>
+      <header>
+        <h1 id="history-title" tabindex="-1">Conversion history</h1>
+      </header>
+      <div class="surface history-surface">
+        <label class="history-search" for="history-search">
+          Search history
+          <input id="history-search" type="search" placeholder="Filename or format" autocomplete="off" spellcheck="false" aria-controls="history-list">
+        </label>
+        <p id="history-empty" role="status" hidden>No conversions yet.</p>
+        <p id="history-status" role="status"></p>
+        <ol id="history-list"></ol>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

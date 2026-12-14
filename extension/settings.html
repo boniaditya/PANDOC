@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings · Pandoc</title>
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/pandoc-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/pandoc-32.png">
+  <link rel="stylesheet" href="converter.css">
+  <script type="module" src="settings.js"></script>
+</head>
+<body>
+  <nav class="sidebar" aria-label="Pandoc"></nav>
+  <main>
+    <header>
+      <h1>Settings</h1>
+    </header>
+    <form class="surface">
+      <fieldset>
+        <legend>Default formats</legend>
+        <p class="settings-help">These formats are selected when you open the converter.</p>
+        <div class="formats settings-formats">
+          <div class="format-picker">
+            <label for="from-search">From</label>
+            <select id="from" hidden></select>
+            <input id="from-search" type="text" autocomplete="off" spellcheck="false">
+            <div id="from-options" class="format-options" role="listbox" aria-label="Input formats" hidden></div>
+          </div>
+          <div class="format-picker">
+            <label for="to-search">To</label>
+            <select id="to" hidden></select>
+            <input id="to-search" type="text" autocomplete="off" spellcheck="false">
+            <div id="to-options" class="format-options" role="listbox" aria-label="Output formats" hidden></div>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Conversion history</legend>
+        <label class="checkbox-label">
+          <input id="record-history" type="checkbox" aria-describedby="history-help">
+          Save future conversions to history
+        </label>
+        <p id="history-help" class="settings-help">Pausing recording keeps your saved files in history.</p>
+        <button id="clear-history" type="button" class="danger-button">Clear all history</button>
+        <p id="clear-history-status" role="status"></p>
+      </fieldset>
+      <div class="actions"><button type="submit">Save settings</button></div>
+      <p id="status" role="status"></p>
+    </form>
+  </main>
+</body>
+</html>
